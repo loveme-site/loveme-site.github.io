@@ -26,15 +26,31 @@ button{background:var(--p);color:#fff;border:0;border-radius:30px;padding:.8rem 
 #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;align-items:center;justify-content:center}
 #lb img{max-width:96%;max-height:92%;border-radius:10px}
 section,.hero{position:relative;z-index:1}
+
+.scene{perspective:700px;height:150px;margin-bottom:.5rem}
+.h3d{position:relative;width:120px;height:120px;margin:15px auto;transform-style:preserve-3d;animation:spin 7s linear infinite}
+.h3d i{position:absolute;inset:0;font-style:normal;font-size:110px;line-height:120px;color:#ff2d6a;text-shadow:0 0 30px rgba(255,45,106,.6)}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.msg,.counter div,.card,.vids video{box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.vids .tilt{margin-bottom:1.2rem;border-radius:28px;padding:6px;background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,77,121,.25));box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.vids .tilt video{border-radius:22px;margin:0;display:block}
+.msg{border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.25)}
+.counter div{border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,77,121,.18))}
+h2{display:inline-block;padding:.5rem 1.4rem;border-radius:30px;background:linear-gradient(145deg,#ff6b94,#c2185b);color:#fff;box-shadow:0 10px 24px rgba(194,24,91,.55),inset 0 2px 0 rgba(255,255,255,.4);text-shadow:0 2px 4px rgba(0,0,0,.3)}
+button{background:linear-gradient(145deg,#ff6b94,#d81b60);box-shadow:0 10px 24px rgba(216,27,96,.6),inset 0 2px 0 rgba(255,255,255,.4)}
+.h{animation-name:up3d}
+@keyframes up3d{to{transform:translateY(-115vh) rotateY(540deg) rotateX(40deg)}}
 </style></head><body>
 <section class="hero">
+<div class="scene"><div class="h3d" id="h3d"></div></div>
 <h1>بحبك <span class="beat">❤️</span></h1>
 <p class="sub" id="typed"></p>
 <div class="counter" id="counter"></div>
 <p><button onclick="document.getElementById('photos').scrollIntoView({behavior:'smooth'})">شوف ذكرياتنا 💗</button></p>
 </section>
 <section id="photos"><h2>📷 صورنا</h2><div class="grid" id="grid"></div></section>
-<section><h2>🎬 فيديوهاتنا</h2><div class="vids" id="vids"><video src="v1.mp4" controls playsinline preload="metadata"></video><video src="v2.mp4" controls playsinline preload="metadata"></video><video src="v3.mp4" controls playsinline preload="metadata"></video></div></section>
+<section><h2>🎬 فيديوهاتنا</h2><div class="vids" id="vids"><div class="tilt"><video src="v1.mp4" controls playsinline preload="metadata"></video></div><div class="tilt"><video src="v2.mp4" controls playsinline preload="metadata"></video></div><div class="tilt"><video src="v3.mp4" controls playsinline preload="metadata"></video></div></div></section>
 <section><h2>🎵 أغنيتنا</h2><div id="music"><div class="msg"><div style="font-size:1.3rem">Estanna, استنى</div><div style="opacity:.7;margin:.3rem 0 1rem">Tawsen &amp; Fares Sokar</div><a href="https://www.youtube.com/watch?v=ltQKwoWlS44" style="color:#ffb3c7">افتح الأغنية على يوتيوب</a></div></div></section>
 <section><h2>💌 رسالة ليكي</h2><div class="msg" id="letter"></div></section>
 <p style="opacity:.6;padding:2rem">صُنع بحب ❤️</p>
@@ -63,4 +79,8 @@ function upd(){var ms=Date.now()-new Date(SINCE+"T00:00:00").getTime();if(ms<0)m
 document.getElementById("counter").innerHTML=[[d,"يوم"],[h,"ساعة"],[m,"دقيقة"],[c,"ثانية"]].map(function(x){return"<div><b>"+x[0]+"</b>"+x[1]+"</div>"}).join("")}
 upd();setInterval(upd,1000);
 for(var i=0;i<22;i++){var e=document.createElement("div");e.className="h";e.textContent="❤";e.style.left=Math.random()*100+"vw";e.style.fontSize=(14+Math.random()*26)+"px";e.style.color="#ff4d79";e.style.animationDuration=(6+Math.random()*8)+"s";e.style.animationDelay=(-Math.random()*12)+"s";document.body.appendChild(e)}
+
+var H=document.getElementById("h3d");for(var z=-14;z<=14;z+=2){var l=document.createElement("i");l.textContent="\u2764";l.style.transform="translateZ("+z+"px)";l.style.filter="brightness("+(0.55+(z+14)/28*0.6)+")";H.appendChild(l)}
+function tiltify(el){el.classList.add("tilt");el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="perspective(700px) rotateY("+(x*14)+"deg) rotateX("+(-y*14)+"deg) translateZ(8px)"});el.addEventListener("pointerleave",function(){el.style.transform=""})}
+document.querySelectorAll(".msg,.counter div,.card,.vids .tilt").forEach(tiltify);
 </script></body></html>
