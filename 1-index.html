@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بحبك ❤️</title>
+<style>
+:root{--p:#ff4d79;--bg1:#1d0615;--bg2:#5a0f33}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:#fff;font-family:Tahoma,Arial,sans-serif;text-align:center;overflow-x:hidden}
+section{padding:2.5rem 1rem;max-width:900px;margin:auto}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{font-size:clamp(2.4rem,9vw,4.5rem);margin:0;text-shadow:0 0 24px var(--p)}
+h2{color:#ffb3c7;margin:0 0 1rem}
+.sub{opacity:.9;font-size:1.15rem;min-height:2.2rem}
+.beat{display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.counter{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.counter div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:.8rem 1rem;min-width:72px;backdrop-filter:blur(6px)}
+.counter b{display:block;font-size:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+.card{aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08);border:2px dashed #ff8fb1;display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer}
+.card img,.card video{width:100%;height:100%;object-fit:cover;display:block}
+.card.has{border:none}
+.msg{background:rgba(255,255,255,.1);border-radius:18px;padding:1.5rem;line-height:2;font-size:1.1rem}
+.vids video{width:100%;border-radius:14px;margin-bottom:.8rem;background:#000}
+button{background:var(--p);color:#fff;border:0;border-radius:30px;padding:.8rem 1.6rem;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 18px rgba(255,77,121,.5)}
+.h{position:fixed;bottom:-40px;animation:up linear infinite;opacity:.75;pointer-events:none;z-index:0}
+@keyframes up{to{transform:translateY(-115vh) rotate(20deg)}}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;align-items:center;justify-content:center}
+#lb img{max-width:96%;max-height:92%;border-radius:10px}
+section,.hero{position:relative;z-index:1}
+</style></head><body>
+<section class="hero">
+<h1>بحبك <span class="beat">❤️</span></h1>
+<p class="sub" id="typed"></p>
+<div class="counter" id="counter"></div>
+<p><button onclick="document.getElementById('photos').scrollIntoView({behavior:'smooth'})">شوف ذكرياتنا 💗</button></p>
+</section>
+<section id="photos"><h2>📷 صورنا</h2><div class="grid" id="grid"></div></section>
+<section><h2>🎬 فيديوهاتنا</h2><div class="vids" id="vids"><div class="card" style="aspect-ratio:16/9">🎬 الفيديوهات هتتحط هنا</div></div></section>
+<section><h2>🎵 أغنيتنا</h2><div id="music"><div class="card" style="aspect-ratio:auto;padding:1.2rem;font-size:1.1rem">🎵 الأغنية هتتحط هنا</div></div></section>
+<section><h2>💌 رسالة ليكي</h2><div class="msg" id="letter"></div></section>
+<p style="opacity:.6;padding:2rem">صُنع بحب ❤️</p>
+<div id="lb" onclick="this.style.display='none'"><img id="lbi"></div>
+<script>
+/* ===== الإعدادات: غيّر هنا ===== */
+var NAME="حبيبتي";
+var SINCE="2026-08-26";            // تاريخ بداية قصتكم
+var PHOTOS=[];                      // مثال: ["photos/1.jpg","photos/2.jpg"]
+var VIDEOS=["v1.mp4","v2.mp4","v3.mp4"];                    // مثال: ["videos/1.mp4"]
+var SONG="";                        // مثال: "music/song.mp3"
+var LINES=["كل يوم معاكي أحلى من اللي قبله ❤️","أنتي أحلى حاجة حصلتلي 💗","بحبك أكتر مما تتخيلي 🌹"];
+var LETTER="إلى "+NAME+"،\nمهما قلت مش هعرف أوصف قد إيه بحبك. وجودك في حياتي هو أجمل هدية. بحبك النهاردة وبكرة وكل يوم.";
+/* ============================== */
+var g=document.getElementById("grid");
+if(PHOTOS.length){PHOTOS.forEach(function(s){var d=document.createElement("div");d.className="card has";var i=new Image();i.src=s;i.loading="lazy";d.appendChild(i);d.onclick=function(){document.getElementById("lbi").src=s;document.getElementById("lb").style.display="flex"};g.appendChild(d)})}
+else{for(var k=0;k<6;k++){var d=document.createElement("div");d.className="card";d.textContent="📷";g.appendChild(d)}}
+if(VIDEOS.length){var v=document.getElementById("vids");v.innerHTML="";VIDEOS.forEach(function(s){var e=document.createElement("video");e.src=s;e.controls=true;e.playsInline=true;e.preload="metadata";v.appendChild(e)})}
+if(SONG){document.getElementById("music").innerHTML='<audio controls src="'+SONG+'" style="width:100%"></audio>'}
+document.getElementById("letter").innerHTML=LETTER.replace(/\n/g,"<br>");
+var li=0,ci=0,del=false,t=document.getElementById("typed");
+(function tick(){var s=LINES[li];t.textContent=s.slice(0,ci);if(!del&&ci<s.length){ci++;setTimeout(tick,70)}else if(!del){del=true;setTimeout(tick,1600)}else if(ci>0){ci--;setTimeout(tick,30)}else{del=false;li=(li+1)%LINES.length;setTimeout(tick,300)}})();
+function upd(){var ms=Date.now()-new Date(SINCE+"T00:00:00").getTime();if(ms<0)ms=0;var s=Math.floor(ms/1000);var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60;
+document.getElementById("counter").innerHTML=[[d,"يوم"],[h,"ساعة"],[m,"دقيقة"],[c,"ثانية"]].map(function(x){return"<div><b>"+x[0]+"</b>"+x[1]+"</div>"}).join("")}
+upd();setInterval(upd,1000);
+for(var i=0;i<22;i++){var e=document.createElement("div");e.className="h";e.textContent="❤";e.style.left=Math.random()*100+"vw";e.style.fontSize=(14+Math.random()*26)+"px";e.style.color="#ff4d79";e.style.animationDuration=(6+Math.random()*8)+"s";e.style.animationDelay=(-Math.random()*12)+"s";document.body.appendChild(e)}
+</script></body></html>
