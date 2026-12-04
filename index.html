@@ -45,7 +45,7 @@ var NAME="حبيبتي";
 var SINCE="2026-08-26";            // تاريخ بداية قصتكم
 var PHOTOS=[];                      // مثال: ["photos/1.jpg","photos/2.jpg"]
 var VIDEOS=["v1.mp4","v2.mp4","v3.mp4"];                    // مثال: ["videos/1.mp4"]
-var SONG="";                        // مثال: "music/song.mp3"
+var SONG="ltQKwoWlS44";                        // مثال: "music/song.mp3"
 var LINES=["كل يوم معاكي أحلى من اللي قبله ❤️","أنتي أحلى حاجة حصلتلي 💗","بحبك أكتر مما تتخيلي 🌹"];
 var LETTER="إلى "+NAME+"،\nمهما قلت مش هعرف أوصف قد إيه بحبك. وجودك في حياتي هو أجمل هدية. بحبك النهاردة وبكرة وكل يوم.";
 /* ============================== */
@@ -53,7 +53,10 @@ var g=document.getElementById("grid");
 if(PHOTOS.length){PHOTOS.forEach(function(s){var d=document.createElement("div");d.className="card has";var i=new Image();i.src=s;i.loading="lazy";d.appendChild(i);d.onclick=function(){document.getElementById("lbi").src=s;document.getElementById("lb").style.display="flex"};g.appendChild(d)})}
 else{for(var k=0;k<6;k++){var d=document.createElement("div");d.className="card";d.textContent="📷";g.appendChild(d)}}
 if(VIDEOS.length){var v=document.getElementById("vids");v.innerHTML="";VIDEOS.forEach(function(s){var e=document.createElement("video");e.src=s;e.controls=true;e.playsInline=true;e.preload="metadata";v.appendChild(e)})}
-if(SONG){document.getElementById("music").innerHTML='<audio controls src="'+SONG+'" style="width:100%"></audio>'}
+if(SONG){document.getElementById("music").innerHTML='<div class="msg"><div style="font-size:1.3rem">Estanna, استنى</div><div style="opacity:.7;margin:.3rem 0 1rem">Tawsen &amp; Fares Sokar</div><button id="pb">▶ شغّل الأغنية</button><div id="yt" style="width:1px;height:1px;overflow:hidden;position:absolute;opacity:0"></div></div>';
+var tg=document.createElement("script");tg.src="https://www.youtube.com/iframe_api";document.head.appendChild(tg);
+window.onYouTubeIframeAPIReady=function(){var el=document.createElement("div");el.id="ytp";document.getElementById("yt").appendChild(el);window.P=new YT.Player("ytp",{width:"200",height:"200",videoId:SONG,playerVars:{playsinline:1,loop:1,playlist:SONG}});
+document.getElementById("pb").onclick=function(){var b=this;if(b.dataset.on){P.pauseVideo();b.dataset.on="";b.textContent="▶ شغّل الأغنية"}else{P.playVideo();b.dataset.on="1";b.textContent="⏸ إيقاف"}}}}
 document.getElementById("letter").innerHTML=LETTER.replace(/\n/g,"<br>");
 var li=0,ci=0,del=false,t=document.getElementById("typed");
 (function tick(){var s=LINES[li];t.textContent=s.slice(0,ci);if(!del&&ci<s.length){ci++;setTimeout(tick,70)}else if(!del){del=true;setTimeout(tick,1600)}else if(ci>0){ci--;setTimeout(tick,30)}else{del=false;li=(li+1)%LINES.length;setTimeout(tick,300)}})();
